@@ -11,7 +11,8 @@
     <form method="POST">
       {% csrf_token %}
       <label for="roomname">Or open a new one</label>
-      <input class="field" id="roomname" type="text" name="input_roomname" required placeholder="Room name">
+      <input class="field" id="roomname" type="text" name="input_roomname" required placeholder="Room name"{% if problem %} value="{{ typed_name }}" aria-invalid="true" aria-describedby="problem"{% endif %}>
+      {% if problem %}<p class="problem" id="problem" role="alert">{{ problem }}</p>{% endif %}
       <button class="button">Open room</button>
     </form>
     <div class="who">

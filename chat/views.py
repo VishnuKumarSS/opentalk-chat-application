@@ -47,6 +47,26 @@ def group_messages(messages):
     return groups
 
 
+def room_name_problem(name):
+    """Why a room can't have this name, or None. The name has to fit in the database and in one part of an address."""
+    if not name:
+        return 'Type a name for the room.'
+    if '/' in name:
+        return "A room name can't have a slash (/) in it."
+    if name in ('.', '..'):
+        return f'A room can\'t be called "{name}".'
+    if '\0' in name:
+        return "That name has a character that rooms can't use."
+    if len(name) > 250:
+        return 'A room name can have up to 250 characters.'
+
+
+def refuse_room(request, name, problem, status=200):
+    """The home page with the refused name still in its field and the reason under it."""
+    context = {'rooms_list': rooms_for(request.user), 'typed_name': name, 'problem': problem}
+    return render(request, 'home.html', context, status=status)
+
+
 def home(request):
     """
     Function used for showing landing page of the application.
@@ -58,8 +78,11 @@ def home(request):
     rooms_list = []
     try:
         if request.method == 'POST':
-            custom_roomname = request.POST['input_roomname']
-            return redirect(f'/room/{custom_roomname}')
+            custom_roomname = request.POST['input_roomname'].strip()
+            problem = room_name_problem(custom_roomname)
+            if problem:
+                return refuse_room(request, custom_roomname, problem)
+            return redirect('chat:room', custom_roomname)
         else:
             rooms_list = rooms_for(request.user)
             context['rooms_list'] = rooms_list        
@@ -77,6 +100,10 @@ def room(request, room_name):
     """
     context = {}
     messages = []
+
+    problem = room_name_problem(room_name)
+    if problem:
+        return refuse_room(request, room_name, problem, status=400)
 
     room = Room.objects.filter(name=room_name).first()
     if request.user.is_authenticated:
@@ -105,7 +132,7 @@ def image_upload_view(request, room_name):
             # return render(request, 'image_upload.html', {'form': form, 'img_obj': img_obj})
             room_obj = Room.objects.filter(name=room_name).first()
             Messages.objects.create(user=request.user, message=img_obj.title, room=room_obj, image=img_obj)
-            return redirect(f'/room/{room_name}/')
+            return redirect('chat:room', room_name)
     else:
         form = ImageForm()
     return render(request, 'image_upload.html', {'form': form})

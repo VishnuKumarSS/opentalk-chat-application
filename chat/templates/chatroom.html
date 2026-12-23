@@ -59,7 +59,7 @@
 
     <p class="problem" id="lost" role="alert" hidden>You're not connected to this room. Reload the page to try again.</p>
     <form class="write" id="write">
-      <a class="button light image" href="{{ request.path }}image_upload/" aria-label="Send an image" title="Send an image">
+      <a class="button light image" href="image_upload/" aria-label="Send an image" title="Send an image">
         <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><circle cx="7" cy="8" r="1.4"/><path d="m3 15 4.5-4 3 2.5 3-3L18 14"/></svg>
       </a>
       <input class="field" id="input" type="text" maxlength="50" autocomplete="off" aria-label="Message" placeholder="Write a message">
@@ -96,8 +96,11 @@
     if (!before || !sameDay(date, new Date(before.dataset.from))) group.after(make("span", "day", dayName(date)));
   });
 
+  // With many rooms, the open one can be below the edge of the list.
+  document.querySelector(".side [aria-current]").scrollIntoView({ block: "nearest" });
+
   const scheme = location.protocol === "https:" ? "wss" : "ws";
-  const socket = new WebSocket(`${scheme}://${location.host}/ws/chatt/room/${read("room-name")}/`);
+  const socket = new WebSocket(`${scheme}://${location.host}/ws/chatt/room/${encodeURIComponent(read("room-name"))}/`);
 
   document.getElementById("write").addEventListener("submit", (event) => {
     event.preventDefault();

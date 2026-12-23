@@ -7,7 +7,15 @@ from chat.models import Messages, Room
 class ChatRoomConsumer(AsyncWebsocketConsumer):
     async def connect(self):
         self.room_name = self.scope['url_route']['kwargs']['room_name'] # it updates the room_name in routing.py in our app.
-        self.room_group_name = 'chat_%s' % self.room_name
+        self.room = await database_sync_to_async(Room.objects.filter(name=self.room_name).first)()
+
+        # only signed-in users may read a room, and opening its page creates it
+        if self.room is None or not self.scope['user'].is_authenticated:
+            await self.close()
+            return
+
+        # Group names allow few characters, so use the id. Every room has its own.
+        self.room_group_name = 'chat_%s' % self.room.id
 
         await self.channel_layer.group_add(
             self.room_group_name,
@@ -17,10 +25,11 @@ class ChatRoomConsumer(AsyncWebsocketConsumer):
         await self.accept()
 
     async def disconnect(self, close_code):
-        await self.channel_layer.group_discard(
-            self.room_group_name,
-            self.channel_name
-        )
+        if hasattr(self, 'room_group_name'):
+            await self.channel_layer.group_discard(
+                self.room_group_name,
+                self.channel_name
+            )
 
     async def receive(self, text_data):
         text_data_json = json.loads(text_data)
@@ -29,14 +38,11 @@ class ChatRoomConsumer(AsyncWebsocketConsumer):
         # user_id = text_data_json['user_id']
         self.user_id = self.scope['user'].id
 
-        # find room object
-        room = await database_sync_to_async(Room.objects.get)(name=self.room_name)
-
         # new message object
         msg = Messages(
             user=self.scope['user'],
             message=message,
-            room=room
+            room=self.room
         )
 
         await database_sync_to_async(msg.save)()

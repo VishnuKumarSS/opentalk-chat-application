@@ -36,9 +36,12 @@ class Room(models.Model):
         return self.id % 4
 
     def save(self, *args, **kwargs):
-        # to create a slug field to use in URL's
+        # Slugs must be unique, but different names can give the same one ("C++" and "C#"),
+        # or none at all (an emoji). Those rooms are saved without a slug.
         if not self.room_slug:
-            self.room_slug = slugify(self.name)
+            slug = slugify(self.name)[:50]
+            taken = Room.objects.filter(room_slug=slug).exclude(pk=self.pk).exists()
+            self.room_slug = None if not slug or taken else slug
         return super().save(*args, **kwargs)
 
 

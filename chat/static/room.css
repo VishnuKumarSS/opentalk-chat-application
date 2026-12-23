@@ -29,6 +29,7 @@
   padding: 9px 11px;
   border: 1.5px solid transparent;
   border-radius: 12px;
+  scroll-margin: 12px;
   text-decoration: none;
 }
 .side li a:hover {
