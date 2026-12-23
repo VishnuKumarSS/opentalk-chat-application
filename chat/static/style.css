@@ -7,17 +7,17 @@
   unicode-range: U+0-2025, U+2027-FFFF;
 }
 
-/* One blue (hue 245) at different strengths, and ink for outlines and text.
+/* One blue (hue 256) at different strengths, and ink for outlines and text.
    Mint marks your own messages. Mint and almond are the only other colours. */
 :root {
   --ink: #1f1f23;
   --soft: #4d5a66;
-  --tint: oklch(0.95 0.034 245);
-  --rule: oklch(0.875 0.05 245);
-  --hatch: oklch(0.8 0.075 245);
-  --name: oklch(0.66 0.13 245);
-  --icon: oklch(0.77 0.14 245);
-  --focus: oklch(0.5 0.14 245);
+  --tint: oklch(0.95 0.028 256);
+  --rule: oklch(0.875 0.044 256);
+  --hatch: oklch(0.8 0.069 256);
+  --name: oklch(0.63 0.122 256);
+  --icon: oklch(0.79 0.105 256);
+  --focus: oklch(0.5 0.13 256);
   --mint: oklch(0.92 0.075 155);
   --almond: oklch(0.93 0.055 80);
   --coral: oklch(0.9 0.055 22);
@@ -141,7 +141,7 @@ input {
   cursor: pointer;
 }
 .button:hover {
-  background: oklch(0.82 0.115 245);
+  background: oklch(0.84 0.082 256);
 }
 .button:active {
   box-shadow: 1px 1px 0 var(--ink);
