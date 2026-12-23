@@ -34,7 +34,7 @@ class ChatRoomConsumer(AsyncWebsocketConsumer):
     async def receive(self, text_data):
         text_data_json = json.loads(text_data)
         message = text_data_json['message']
-        username = text_data_json['username']
+        username = self.scope['user'].username  # never the name the browser sends
         # user_id = text_data_json['user_id']
         self.user_id = self.scope['user'].id
 

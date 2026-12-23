@@ -78,9 +78,17 @@ $ source venv/bin/activate
 $ pip install -r requirements.txt
 ```
 ## Run the application:
+**Create the .env file:**
+```bash
+$ cp .env.example .env
+
+# Make a secret key, and paste it into .env as SECRET_KEY. Fill in the database details too.
+$ python -c "import secrets; print(secrets.token_urlsafe(50))"
+```
+**Start it:**
 ```bash
 # Create and Apply migrations
-$ python manage.py makemigrations
+$ python manage.py makemigrations chat
 $ python manage.py migrate
 
 # Create superuser to help managing for the first time

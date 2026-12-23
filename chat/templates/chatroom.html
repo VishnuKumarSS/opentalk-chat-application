@@ -68,14 +68,12 @@
   </main>
 </div>
 
-{{ user.username|json_script:"user_username" }}
 {{ user.id|json_script:"user_id" }}
 {{ room_name|json_script:"room-name" }}
 
 <script src="{% static 'times.js' %}"></script>
 <script>
   const read = (id) => JSON.parse(document.getElementById(id).textContent);
-  const username = read("user_username");
   const userId = read("user_id");
   const messages = document.getElementById("messages");
   const input = document.getElementById("input");
@@ -106,7 +104,7 @@
     event.preventDefault();
     const message = input.value.trim();
     if (!message || socket.readyState !== WebSocket.OPEN) return;
-    socket.send(JSON.stringify({ message, username, user_id: userId }));
+    socket.send(JSON.stringify({ message }));
     input.value = "";
   });
 

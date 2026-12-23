@@ -1,6 +1,6 @@
 import pdb
 import traceback
-from django.shortcuts import render, redirect
+from django.shortcuts import get_object_or_404, render, redirect
 from chat.models import ImageUpload, Messages, Room
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
@@ -122,15 +122,15 @@ def room(request, room_name):
 
 
 def image_upload_view(request, room_name):
-    """Process images uploaded by users"""
-    if request.method == 'POST':
+    """Process images uploaded by signed-in users. The page asks everyone else to sign in."""
+    if request.method == 'POST' and request.user.is_authenticated:
+        room_obj = get_object_or_404(Room, name=room_name)
         form = ImageForm(request.POST, request.FILES)
         if form.is_valid():
             form.save()
             # Get the current instance object to display in the template
             img_obj = form.instance  # it will return the image model object
             # return render(request, 'image_upload.html', {'form': form, 'img_obj': img_obj})
-            room_obj = Room.objects.filter(name=room_name).first()
             Messages.objects.create(user=request.user, message=img_obj.title, room=room_obj, image=img_obj)
             return redirect('chat:room', room_name)
     else:
