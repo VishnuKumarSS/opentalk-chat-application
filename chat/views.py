@@ -5,10 +5,46 @@ from chat.models import ImageUpload, Messages, Room
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.forms import UserCreationForm
-from django.db.models import Q
+from datetime import timedelta
+from django.db.models import F, OuterRef, Q, Subquery
 from .forms import ImageForm
 from .mongo_models import *
 import base64
+
+
+def rooms_for(user):
+    """
+    Rooms for the lists on the home page and beside a chat. Signed-in users also get
+    each room's last message, and the rooms with the newest messages come first.
+    """
+    rooms = Room.objects.all()
+    if not user.is_authenticated:
+        return rooms
+    latest = Messages.objects.filter(room=OuterRef('pk'))
+    return rooms.annotate(
+        last_message=Subquery(latest.values('message')[:1]),
+        last_user=Subquery(latest.values('user__username')[:1]),
+        last_at=Subquery(latest.values('created_on')[:1]),
+    ).order_by(F('last_at').desc(nulls_last=True), 'id')
+
+
+def group_messages(messages):
+    """Puts messages one person sent within ten minutes together. Newest first."""
+    groups = []
+    for message in messages:
+        last = groups[-1] if groups else None
+        if last and last['user'] == message.user and last['oldest'] - message.created_on < timedelta(minutes=10):
+            last['messages'].append(message)
+            last['oldest'] = message.created_on
+        else:
+            groups.append({
+                'user': message.user,
+                'colour': (0, 1, 3)[message.user.id % 3],  # not mint, that is your own messages
+                'messages': [message],
+                'newest': message.created_on,
+                'oldest': message.created_on,
+            })
+    return groups
 
 
 def home(request):
@@ -25,7 +61,7 @@ def home(request):
             custom_roomname = request.POST['input_roomname']
             return redirect(f'/room/{custom_roomname}')
         else:
-            rooms_list = Room.objects.all()
+            rooms_list = rooms_for(request.user)
             context['rooms_list'] = rooms_list        
     except Exception as error:
         print(error)
@@ -46,13 +82,14 @@ def room(request, room_name):
     if request.user.is_authenticated:
         if room:
             # messages = Messages.objects.filter(user=request.user, room=room)
-            messages = Messages.objects.filter(room=room)
+            messages = Messages.objects.filter(room=room).select_related('user', 'image')
         else:
             room = Room(name=room_name)
             room.save()
 
     context['room_name'] = room_name
-    context['messages'] = messages
+    context['groups'] = group_messages(messages)
+    context['rooms_list'] = rooms_for(request.user)
 
     return render(request, 'chatroom.html', context)
 

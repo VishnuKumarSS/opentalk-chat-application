@@ -1,4 +1,12 @@
-# Interactive Chat Application
+# OpenTalk
+
+<a href="https://github.com/VishnuKumarSS/opentalk-chat-application"><img src="docs/images/opentalk.png" alt="OpenTalk: a chat room with messages between two people"></a>
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/opentalk-chat-application"><img src="docs/images/opentalk-2.png" width="49%" alt="OpenTalk: the list of rooms with each one's last message"></a>
+  <a href="https://github.com/VishnuKumarSS/opentalk-chat-application"><img src="docs/images/opentalk-3.png" width="49%" alt="OpenTalk: the Register form"></a>
+</p>
+
 A Django-powered chat application allowing users to create asynchronous chat rooms. Each room is accessible to all users, providing a platform to archive their conversations. Registration and login are mandatory for using the chat application.
 
 Django's channels were utilized to handle asynchronous operations, enabling bidirectional communication between the client and server. This implementation guaranteed smooth message delivery. By leveraging Django's channels, the application facilitated seamless message transmission, greatly enhancing the overall user experience.
@@ -23,7 +31,7 @@ Before accessing the chat application's features and engaging in real-time commu
 ## ⚙️ Installation
 ```bash
 # Clone the repository to your local machine.
-git clone https://github.com/VishnuKumarSS/Interactive-Chat-App-Websockets.git
+git clone https://github.com/VishnuKumarSS/opentalk-chat-application.git
 ```
 **Create & Activate the Virtual Environment:**
 ```bash
@@ -53,6 +61,3 @@ $ python manage.py runserver
 ```
 **View the app:**
 > Open http://127.0.0.1:8000/ (or the address shown in your console) in your web browser to view the app.
-
-## 🖼️ Demo Images
-![thumbnail](https://github.com/VishnuKumarSS/Interactive-Chat-App-Websockets/assets/90044424/b5a162b3-b7d8-4bbd-98ec-3b664654f696)

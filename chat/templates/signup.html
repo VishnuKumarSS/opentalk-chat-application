@@ -1,41 +1,26 @@
 {% extends 'base.html' %}
 {% block title %}Register{% endblock %}
+
 {% block content %}
-<center>
-<div class="shadow-sm p-4 mb-auto bg-body" 
-  style='width: 600px;  
-      margin-top:50px; 
-      height:auto;
-      {% comment %} border: 1px solid ; {% endcomment %}
-      border-radius:2rem;
-      background: #fff;
-
-      '>
-<h1 style="font-weight:800; margin-bottom: 30px;">REGISTER</h1>
-<div class="form-group" style="background:#ffe299; border-radius:2rem; padding:0.5rem;">
-<form method="POST"> 
+<div class="enter">
+  <div class="talk">
+    {% include 'partials/brand.html' %}
+    <p class="bubble">What do I need?</p>
+    <p class="bubble mine">A name and a password</p>
+    <p class="bubble">And then?</p>
+    <p class="bubble mine">Pick a room and talk</p>
+  </div>
+  <main class="sheet">
+  <form method="POST">
     {% csrf_token %}
-    <div class="mt-3 container mt-4" >
-        <div class="mb-3">
-          <label class="form-label">Username</label>
-          <input type="text" class="form-control" name="username" required id ='username_id' placeholder="Create your username" style="width:80%; border-radius:1rem;">
-        </div>
-        <div class="mb-3">
-          <label class="form-label">Password</label>
-          <input type="password" class="form-control" name="password1" required id ='password_id' placeholder="Create your password" style="width:80%; border-radius:1rem; ">
-        </div>
-        <div class="mb-3" >
-          <label class="form-label">Password</label>
-          <input type="password" class="form-control" name="password2" required id ='password_id2' placeholder="Re-enter the password" style="width:80%; border-radius:1rem; ">
-        </div>
-    <button class="btn btn-warning" style='border: 3px #2e2e2e solid; border-radius:1rem; background:#90CAF9; font-weight: 800; padding:0.7rem 2rem; margin-top:0.5rem; margin-bottom:1.5rem;'>REGISTER</button>
-    <p style='margin-top: 10px; width:fit-content; color:#2e2e2e; border-radius:1rem; background-color:#fff; padding:1rem;' class="text-center">Already have an account? <a style='text-decoration: none; font-weight: 800;' href="/signin">SignIn</a></p>
-
-</form>  
-</div> 
+    <h1>Register</h1>
+    {% for field in form %}{% for error in field.errors %}<p class="problem" role="alert">{{ error }}</p>{% endfor %}{% endfor %}
+    <label>Username<input class="field" type="text" name="username" required autocomplete="username" value="{{ request.POST.username }}"></label>
+    <label>Password<input class="field" type="password" name="password1" required autocomplete="new-password"></label>
+    <label>Password again<input class="field" type="password" name="password2" required autocomplete="new-password"></label>
+    <button class="button">Register</button>
+    <p>Already have an account? <a href="{% url 'chat:signin_namespace' %}">Sign in</a></p>
+  </form>
+  </main>
 </div>
-</center>
 {% endblock %}
-
-
-

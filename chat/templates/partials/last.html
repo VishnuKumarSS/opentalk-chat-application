@@ -1,0 +1,1 @@
+{% if room.last_at %}{% if room.last_user == user.username %}You{% else %}{{ room.last_user|capfirst }}{% endif %}: {% if room.last_message %}{{ room.last_message }}{% else %}Image{% endif %}{% elif user.is_authenticated %}No messages yet{% else %}Sign in to join{% endif %}

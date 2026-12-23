@@ -152,7 +152,7 @@ USE_TZ = True
 STATIC_URL = '/static/'
 # STATICFILES_DIRS = [BASE_DIR/'static']
 
-ASGI_APPLICATION = "core.routing.application"
+ASGI_APPLICATION = "core.routing.app"
 
 # CHANNEL_LAYERS = {
 #     'default': {

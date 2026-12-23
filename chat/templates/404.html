@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Page not found{% endblock %}
+
+{% block content %}
+<div class="enter">
+  <div class="talk">
+    {% include 'partials/brand.html' %}
+    <p class="bubble">Is anyone here?</p>
+    <p class="bubble mine">Not on this page</p>
+  </div>
+  <main class="sheet">
+    <div class="note">
+      <h1>Page not found</h1>
+      <p>Check the address, or pick a room.</p>
+      <div><a class="button" href="/">See all rooms</a></div>
+    </div>
+  </main>
+</div>
+{% endblock %}

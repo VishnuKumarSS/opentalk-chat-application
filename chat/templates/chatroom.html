@@ -1,156 +1,166 @@
 {% extends 'base.html' %}
 {% load static %}
 
-{% block head %}
-{% endblock head %}
+{% block title %}{{ room_name }}{% endblock %}
+{% block head %}{% if user.is_authenticated %}<link rel="stylesheet" href="{% static 'room.css' %}">{% endif %}{% endblock %}
 
-{% block title %}
-Chat_App | Web_Socket
-{% endblock title %}
 {% block content %}
 {% if user.is_authenticated %}
-
-<div class="container" >
-  <div class="row d-flex justify-content-center">
-    <div class="col-6">
-      {% comment %} Below room is a url namespace...room_name is an view argument {% endcomment %}
-      <form action="{% url 'chat:room' room_name %}" method="POST">
-        {% comment %} <form action="{% url 'chat:room' %}" method="POST"> {% endcomment %}
-          {% csrf_token %}
-          <div class="form-group">
-            <center>
-              <p
-                class='room-name shadow-sm'>
-                <span>{{room_name}}</span> <span> - </span><span>ROOM</span>
-              </p>
-            </center>
-
-            {% comment %} flex-direction: column-reverse; ----- It will reverse the whole div (reverse the elements inside the div if you've removed flex-direction) {% endcomment %}
-            <div class="paragraph-div shadow-sm">
-              <p id="chat-text"></p>
-
-              {% for msg in messages %}
-              {% if msg.user.id is request.user.id%}
-                <p class='user-message'>
-                  <span class="name">{{msg.user.username | capfirst}}: </span>{{msg.message}}
-                </p>
-                {% if msg.image %}
-                  <img class="user-img" src="{{ msg.image.image.url }}" alt="{{ msg.image.title }}">
-                {% endif %}
-              {% else %}
-                <p class='others-message'>
-                  <span class="name">{{msg.user.username | capfirst}}: </span>{{msg.message}}
-                </p>
-                {% if msg.image %}
-                  <img class="others-img" src="{{ msg.image.image.url }}" alt="{{ msg.image.title }}">
-                {% endif %}
-              {% endif %}
-              {% endfor %}
-
-            </div>
-
-          </div>
-
-          <div class="form-group">
-            <input name="msg" class="form-control"
-              id="input" type="text"
-              placeholder="Type something here . . .">
-          </div>
-          <center>
-          <div class='msg-img-send-button'>
-            {% if room_name %}
-            {% comment %} href="/room/{{ room_name }}/image_upload/" {% endcomment %}
-                <a class='upload-image-button' href="{{request.get_full_path}}image_upload">
-                  Upload Image
-                </a>
-
-            {% endif %}
-            <button
-              class='send-button'
-              id="submit" type="submit">SEND
-            </button>
-        </div>
-        </center>
-        </form>
+<div class="app">
+  <aside class="side">
+    <div class="top">
+      {% include 'partials/brand.html' %}
     </div>
-  </div>
+    <ul>
+      {% for room in rooms_list %}
+      <li>
+        <a href="/room/{{ room|urlencode:'' }}/"{% if room.name == room_name %} aria-current="page"{% endif %}>
+          <span class="face c{{ room.colour }}" aria-hidden="true">{{ room.name|first }}</span>
+          <div>
+            <b>{{ room }}</b>
+            <p>{% include 'partials/last.html' %}</p>
+          </div>
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    <div class="foot">
+      <a href="/">New room</a>
+      <a href="{% url 'chat:logout_namespace' %}">Sign out</a>
+    </div>
+  </aside>
 
+  <main class="sheet talk">
+    <header>
+      {% include 'partials/brand.html' %}
+      <h1>{{ room_name }}</h1>
+      <a href="/">All rooms</a>
+    </header>
+
+    {# Newest first. #}
+    <div class="messages" id="messages" aria-live="polite">
+      {% for group in groups %}
+      <div class="group{% if group.user == user %} mine{% endif %}" data-user="{{ group.user.id }}" data-at="{{ group.newest|date:'c' }}" data-from="{{ group.oldest|date:'c' }}">
+        {% if group.user != user %}<span class="face c{{ group.colour }}" aria-hidden="true">{{ group.user.username|first }}</span>{% endif %}
+        <p>{% if group.user != user %}<b>{{ group.user.username|capfirst }}</b>{% endif %}<time datetime="{{ group.oldest|date:'c' }}"></time></p>
+        <div class="said">
+          {% for msg in group.messages %}
+          <div class="bubble{% if group.user == user %} mine{% endif %}">
+            {{ msg.message }}
+            {% if msg.image %}<img src="{{ msg.image.image.url }}" alt="{{ msg.image.title }}">{% endif %}
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+      {% empty %}
+      <p class="empty">No messages yet. Say hello.</p>
+      {% endfor %}
+    </div>
+
+    <p class="problem" id="lost" role="alert" hidden>You're not connected to this room. Reload the page to try again.</p>
+    <form class="write" id="write">
+      <a class="button light image" href="{{ request.path }}image_upload/" aria-label="Send an image" title="Send an image">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="3"/><circle cx="7" cy="8" r="1.4"/><path d="m3 15 4.5-4 3 2.5 3-3L18 14"/></svg>
+      </a>
+      <input class="field" id="input" type="text" maxlength="50" autocomplete="off" aria-label="Message" placeholder="Write a message">
+      <button class="button">Send</button>
+    </form>
+  </main>
 </div>
-{{ request.user.username|json_script:"user_username" }}
-{{ request.user.id|json_script:"user_id" }}
+
+{{ user.username|json_script:"user_username" }}
+{{ user.id|json_script:"user_id" }}
 {{ room_name|json_script:"room-name" }}
 
-{% else %}
-<center>
-  <h1 style='margin-top: 10px; width:fit-content; color:#2e2e2e; border-radius:1rem; background-color:#f87171; padding:1rem; font-weight:900; margin:5rem;'>
-    LOGIN TO CONTINUE
-  </h1>
-
-  <p style='margin-top: 10px; width:fit-content; color:#2e2e2e; border-radius:1rem; background-color:#fff; padding:1rem;' class="text-center">Already have an account? <a style='text-decoration: none; font-weight: 800;' href="/signin">SignIn</a></p>
-
-  <p style='margin-top: 10px; width:fit-content; color:#2e2e2e; border-radius:1rem; background-color:#fff; padding:1rem;' class="text-center">Don't have an account? <a style='text-decoration: none; font-weight:800;' href="/signup">Register</a></p>
-
-</center>
-{% endif %}
-
+<script src="{% static 'times.js' %}"></script>
 <script>
-  const user_username = JSON.parse(document.getElementById('user_username').textContent);
-  const user_id = JSON.parse(document.getElementById('user_id').textContent);
-  document.querySelector('#submit').onclick = function (e) {
-    e.preventDefault()
-    //e.stopPropagation()
+  const read = (id) => JSON.parse(document.getElementById(id).textContent);
+  const username = read("user_username");
+  const userId = read("user_id");
+  const messages = document.getElementById("messages");
+  const input = document.getElementById("input");
+  const TEN_MINUTES = 10 * 60 * 1000;
 
-    const messageInputDom = document.querySelector('#input');
-    const message = messageInputDom.value;
-
-    chatSocket.send(JSON.stringify({
-      'message': message,
-      'username': user_username,
-      'user_id': user_id,
-    }));
-    messageInputDom.value = '';
+  const make = (tag, className, text = "") => {
+    const element = document.createElement(tag);
+    element.className = className;
+    element.textContent = text;
+    return element;
   };
 
-  const roomName = JSON.parse(document.getElementById('room-name').textContent);
-  // if we want to turn an json string to object then we use parse. It will convert the json string to key value pair.
+  // The name of the day goes above the first message of each day.
+  const groups = [...messages.querySelectorAll(".group")];
+  groups.forEach((group, i) => {
+    const date = new Date(group.dataset.from);
+    const before = groups[i + 1];
+    if (!before || !sameDay(date, new Date(before.dataset.from))) group.after(make("span", "day", dayName(date)));
+  });
 
-  const chatSocket = new WebSocket(
-    'ws://' +
-    window.location.host +
-    '/ws/chatt/room/' +
-    roomName +
-    '/'
-  );
+  const scheme = location.protocol === "https:" ? "wss" : "ws";
+  const socket = new WebSocket(`${scheme}://${location.host}/ws/chatt/room/${read("room-name")}/`);
 
-  chatSocket.onmessage = function (a) {
-    const data = JSON.parse(a.data);
-    console.log(data)
+  document.getElementById("write").addEventListener("submit", (event) => {
+    event.preventDefault();
+    const message = input.value.trim();
+    if (!message || socket.readyState !== WebSocket.OPEN) return;
+    socket.send(JSON.stringify({ message, username, user_id: userId }));
+    input.value = "";
+  });
 
-    document.querySelector('#chat-text').innerHTML += (
-      data.username == user_username ?
-        '<p class="user-message"><span class="name">' + data.username.charAt(0).toUpperCase() + data.username.slice(1) + ': ' + '</span>' + data.message + '</p>'
-        :
-        '<p class="others-message"><span class="name">' + data.username.charAt(0).toUpperCase() + data.username.slice(1) + ': ' + '</span>' + data.message + '</p>'
-    )
-  }
+  const newGroup = (data, mine, now) => {
+    const group = make("div", `group${mine}`);
+    const line = make("p", "");
+    group.dataset.user = data.user_id;
+    if (!mine) {
+      group.append(make("span", `face c${[0, 1, 3][data.user_id % 3]}`, data.username.charAt(0)));
+      line.append(make("b", "", data.username.charAt(0).toUpperCase() + data.username.slice(1)));
+    }
+    line.append(make("time", "", clock(now)));
+    group.append(line, make("div", "said"));
+    return group;
+  };
 
+  socket.onclose = () => {
+    document.getElementById("lost").hidden = false;
+  };
+
+  socket.onmessage = (event) => {
+    const data = JSON.parse(event.data);
+    const mine = data.user_id === userId ? " mine" : "";
+    const now = new Date();
+    messages.querySelector(".empty")?.remove();
+
+    let group = messages.querySelector(".group");
+    const last = group && new Date(group.dataset.at);
+    if (!last || !sameDay(last, now)) messages.prepend(make("span", "day", dayName(now)));
+    if (group?.dataset.user !== String(data.user_id) || now - last > TEN_MINUTES) {
+      group = newGroup(data, mine, now);
+      messages.prepend(group);
+    }
+    group.dataset.at = now.toISOString();
+    group.querySelector(".said").prepend(make("div", `bubble${mine}`, data.message));
+    messages.scrollTop = 0;
+
+    const preview = document.querySelector(".side [aria-current] p");
+    preview.textContent = `${mine ? "You" : data.username.charAt(0).toUpperCase() + data.username.slice(1)}: ${data.message}`;
+  };
 </script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
-
-
-
-<!-- Optional JavaScript -->
-<!-- jQuery first, then Popper.js, then Bootstrap JS -->
-<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"
-  integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous">
-  </script>
-<script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"
-  integrity="sha384-9/reFTGAW83EW2RDu2S0VKaIzap3H66lZH81PoYlFhbGU+6BZp6G7niu735Sk7lN" crossorigin="anonymous">
-  </script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"
-  integrity="sha384-B4gt1jrGC7Jh4AgTPSdUtOBvfO8shuf57BaghqFfPlYxofvL8/KUEfYiJOMMV+rV" crossorigin="anonymous">
-  </script>
+{% else %}
+<div class="enter">
+  <div class="talk">
+    {% include 'partials/brand.html' %}
+    <p class="bubble">Can I come in?</p>
+    <p class="bubble mine">Sure, sign in first</p>
+  </div>
+  <main class="sheet">
+    <div class="note">
+      <h1>Sign in to join {{ room_name }}</h1>
+      <div>
+        <a class="button" href="{% url 'chat:signin_namespace' %}">Sign in</a>
+        <a class="button light" href="{% url 'chat:signup_namespace' %}">Register</a>
+      </div>
+    </div>
+  </main>
+</div>
+{% endif %}
 {% endblock content %}

@@ -30,6 +30,11 @@ class Room(models.Model):
     def __str__(self):
         return f"{self.name}"
 
+    @property
+    def colour(self):
+        """Which of the four colours in style.css the room's letter gets."""
+        return self.id % 4
+
     def save(self, *args, **kwargs):
         # to create a slug field to use in URL's
         if not self.room_slug:

@@ -1,0 +1,232 @@
+/* A room: the other rooms on the left, the talk on the right */
+.side {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.side .top {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--row);
+  padding: 0 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.side ul {
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  overflow-y: auto;
+}
+.side li + li {
+  margin-top: 2px;
+}
+.side li a {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 11px;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  text-decoration: none;
+}
+.side li a:hover {
+  background: var(--rule);
+}
+.side li a[aria-current] {
+  border-color: var(--ink);
+  background: #fff;
+}
+.side li div {
+  flex: 1;
+  min-width: 0;
+}
+.side b,
+.side p {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.side b {
+  font-weight: 500;
+}
+.side p {
+  color: var(--soft);
+  font-size: 14px;
+}
+.side .foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 71px;
+  padding: 0 24px;
+  border-top: 1px solid var(--rule);
+}
+
+.talk {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto auto;
+}
+.talk header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  height: var(--row);
+  padding: 0 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.talk h1 {
+  overflow: hidden;
+  font-size: 25px;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.talk header a {
+  display: none;
+}
+
+/* column-reverse keeps the newest message in view, so the list is newest first. */
+.messages {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 18px;
+  padding: 20px 24px;
+  overflow-y: auto;
+}
+.group {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 0 12px;
+  max-width: 78%;
+}
+.group .face {
+  grid-area: 1 / 1 / 3;
+}
+.group.mine {
+  display: block;
+  margin-left: auto;
+}
+.group p {
+  margin-bottom: 5px;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.2;
+}
+.group p b {
+  margin-right: 6px;
+  color: var(--ink);
+  font-weight: 500;
+}
+.group.mine p {
+  text-align: right;
+}
+.group .said {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 3px;
+  grid-column: 2;
+}
+/* The outer corners of a group are round; the ones between its messages are not. */
+.group .bubble:last-child {
+  border-top-left-radius: 16px;
+}
+.group .bubble:first-child {
+  border-bottom-left-radius: 16px;
+}
+.group.mine .bubble:last-child {
+  border-top-right-radius: 16px;
+}
+.group.mine .bubble:first-child {
+  border-bottom-right-radius: 16px;
+}
+.messages img {
+  display: block;
+  max-width: calc(100% + 16px);
+  max-height: 260px;
+  margin: 6px -8px -2px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+}
+.day {
+  align-self: center;
+  color: var(--soft);
+  font-size: 14px;
+}
+.empty {
+  margin: auto;
+  color: var(--soft);
+}
+
+.talk .problem {
+  margin: 0 24px 14px;
+}
+.write {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 71px;
+  padding: 0 24px;
+  border-top: 1px solid var(--rule);
+}
+.write .field {
+  flex: 1;
+  min-width: 0;
+}
+.write .field,
+.write .button {
+  height: 44px;
+}
+.write .image {
+  width: 44px;
+  padding: 0;
+  border-width: 1.5px;
+}
+
+@media (max-width: 760px) {
+  .side {
+    display: none;
+  }
+  .talk header {
+    height: var(--row);
+    padding: 0 16px;
+    border-bottom: 2px solid var(--ink);
+    background: var(--tint);
+  }
+  .talk header a {
+    display: inline-flex;
+    flex: none;
+  }
+  /* Only the tile fits here. The name stays for screen readers. */
+  .talk header .name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .talk h1 {
+    flex: 1;
+    font-size: 23px;
+  }
+  .messages {
+    padding: 16px;
+  }
+  .group {
+    max-width: 88%;
+  }
+  .talk .problem {
+    margin: 0 16px 12px;
+  }
+  .write {
+    gap: 8px;
+    padding: 0 16px;
+  }
+  .write .button:not(.image) {
+    padding: 0 16px;
+  }
+}

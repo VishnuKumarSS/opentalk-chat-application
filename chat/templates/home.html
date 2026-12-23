@@ -1,34 +1,48 @@
-{% extends 'base.html' %} {% block content %} {% load static %} {% block head %}
-<link rel="stylesheet" href="{% static '/home.css' %}" />
-{% endblock head %}
-<div class="container">
-  <div class="row d-flex justify-content-center">
-    <div class="main-div col-12">
-      <div class="heading-div">
-        <h1 class="heading">LIST OF ROOMS</h1>
-      </div>
-      <form method="POST">
-        {% csrf_token %}
-        <div class="custom-room-div" >
-            <input
-              type="text"
-              class="form-control"
-              name="input_roomname"
-              required
-              placeholder="Enter any room name here . . ."
-            />
-            <button class='custom-join'>Join</button>
-        </div>  
-      </form>
-      <div class="list-of-rooms">
-        {% for roomname in rooms_list%}
-        <div class="room-div">
-          <p class="room-name">{{roomname}}</p>
-          <a href="/room/{{roomname}}" class="join">Join</a>
-        </div>
-        {% endfor %}
-      </div>
+{% extends 'base.html' %}
+{% load static %}
+
+{% block head %}<link rel="stylesheet" href="{% static 'home.css' %}">{% endblock %}
+
+{% block content %}
+<div class="app">
+  <header class="start">
+    {% include 'partials/brand.html' %}
+    <h1>Pick a room and talk</h1>
+    <form method="POST">
+      {% csrf_token %}
+      <label for="roomname">Or open a new one</label>
+      <input class="field" id="roomname" type="text" name="input_roomname" required placeholder="Room name">
+      <button class="button">Open room</button>
+    </form>
+    <div class="who">
+      {% if user.is_authenticated %}
+      <span>{{ user.username|capfirst }}</span>
+      <a href="{% url 'chat:logout_namespace' %}">Sign out</a>
+      {% else %}
+      <a href="{% url 'chat:signin_namespace' %}">Sign in</a>
+      <a href="{% url 'chat:signup_namespace' %}">Register</a>
+      {% endif %}
     </div>
-  </div>
+  </header>
+
+  <main class="sheet rooms">
+    <ul>
+      {% for room in rooms_list %}
+      <li>
+        <a href="/room/{{ room|urlencode:'' }}/">
+          <span class="face c{{ room.colour }}" aria-hidden="true">{{ room.name|first }}</span>
+          <div>
+            <b>{{ room }}</b>
+            <p>{% include 'partials/last.html' %}</p>
+          </div>
+          {% if room.last_at %}<time datetime="{{ room.last_at|date:'c' }}" data-day></time>{% endif %}
+        </a>
+      </li>
+      {% empty %}
+      <li><p class="none">No rooms yet. Name one to open it.</p></li>
+      {% endfor %}
+    </ul>
+  </main>
 </div>
+<script src="{% static 'times.js' %}"></script>
 {% endblock content %}

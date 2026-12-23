@@ -1,116 +1,371 @@
-@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap");
+@font-face {
+  font-family: "Heming";
+  src: url("heming-variable.ttf") format("truetype");
+  font-weight: 100 900;
+  font-display: swap;
+  /* Its "…" is blank, so that one comes from the next font. */
+  unicode-range: U+0-2025, U+2027-FFFF;
+}
 
+/* One blue (hue 245) at different strengths, and ink for outlines and text.
+   Mint marks your own messages. Mint and almond are the only other colours. */
+:root {
+  --ink: #1f1f23;
+  --soft: #4d5a66;
+  --tint: oklch(0.95 0.034 245);
+  --rule: oklch(0.875 0.05 245);
+  --hatch: oklch(0.8 0.075 245);
+  --name: oklch(0.66 0.13 245);
+  --icon: oklch(0.77 0.14 245);
+  --focus: oklch(0.5 0.14 245);
+  --mint: oklch(0.92 0.075 155);
+  --almond: oklch(0.93 0.055 80);
+  --coral: oklch(0.9 0.055 22);
+  /* The height of the top row, so its line runs across the whole page. */
+  --row: 80px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
 body {
-  background-color: blanchedalmond;
-  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background: var(--tint);
+  color: var(--ink);
+  font: 400 16px/1.45 "Onest", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+h1 {
+  font: 550 32px/1.15 "Heming", "Onest", sans-serif;
+  letter-spacing: -0.02em;
+}
+a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 
-.paragraph-div {
-  flex-direction: column-reverse;
-  display: flex;
-  background-color: #fff;
-  height: 60vh;
-  overflow-y: auto;
-  border: 3px solid #2e2e2e;
-  border-radius: 1rem;
-  padding: 1rem;
-}
-.paragraph-div::-webkit-scrollbar {
-  display: none;
-}
-
-.user-message {
-  margin-bottom: 10px;
-  margin-left: auto;
-  margin-right: 0;
-  background: #99ffaa;
-  color: #2e2e2e;
-  width: fit-content;
-  padding: 10px;
-  border-radius: 1rem;
-}
-.user-message .name {
-  color: #40489d;
-  font-weight: 800;
-}
-.user-img {
-  margin-left: auto;
-  margin-right: 0;
-  border-radius: 10px;
-  border: 3px solid #99ffaa;
-  max-height: 100%;
-  max-width: 300px;
-  object-fit: contain;
-  margin-bottom: 3px;
-}
-
-.others-message {
-  margin-bottom: 10px;
-  background: #40489d;
-  color: #fff;
-  width: fit-content;
-  padding: 10px;
-  border-radius: 1rem;
-}
-.others-message .name {
-  color: #99ffaa;
-  font-weight: 800;
-}
-.others-img {
-  border-radius: 10px;
-  border: 3px solid #40489d;
-  max-height: 100%;
-  max-width: 300px;
-  object-fit: contain;
-  margin-bottom: 3px;
-}
-
-.msg-img-send-button {
-  display: flex;
-  justify-content: space-around;
+/* The logo tile and the name */
+.brand {
+  display: inline-flex;
   align-items: center;
-  text-align: center;
-}
-.send-button {
-  color: #2e2e2e;
-  width: 250px;
-  font-size: 1.25rem;
-  border-radius: 1rem;
-  border: 3px solid #2e2e2e;
-  font-weight: bold;
-  background-color: #90caf9;
-  padding: 10px;
-}
-.upload-image-button {
-  color: #2e2e2e;
-  width: 250px;
-  font-size: 1.25rem;
-  border-radius: 1rem;
-  border: 3px solid #2e2e2e;
-  font-weight: bold;
-  background-color: #fff;
-  padding: 10px;
+  gap: 12px;
   text-decoration: none;
 }
-.form-control {
-  height: 3rem;
-  font-size: 1rem;
-  border: 3px solid #2e2e2e;
-  border-radius: 1rem;
+.tile {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  background: var(--icon);
+  box-shadow: 2px 2px 0 var(--ink);
 }
-.room-name {
-  background-color: #fff;
-  /* border: 3px solid #2e2e2e; */
-  width: auto;
-  font-weight: 900;
-  font-size: 2rem;
-  border-radius: 1rem;
-  margin: 30px;
-  position: relative;
-  padding: 0.5rem;
+.tile svg {
+  display: block;
+  width: 21px;
+  height: 21px;
+}
+.name {
+  font: 550 25px/1 "Heming", "Onest", sans-serif;
+  letter-spacing: -0.02em;
 }
 
-.form-label {
-  font-weight: 800;
-  font-size: 1.1rem;
+/* The tinted page on the left, the white sheet on the right */
+.app {
+  display: grid;
+  grid-template-columns: 316px minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+}
+.sheet {
+  min-width: 0;
+  min-height: 0;
+  border-left: 2px solid var(--ink);
+  background: #fff;
+}
+
+/* The hatch stands along the sheet's edge, below the top line. */
+.start,
+.enter .talk {
+  position: relative;
+}
+.start::after,
+.enter .talk::after {
+  content: "";
+  position: absolute;
+  top: calc(var(--row) + 14px);
+  right: 0;
+  bottom: 0;
+  width: 14px;
+  background: repeating-linear-gradient(135deg, var(--hatch) 0 1.5px, transparent 1.5px 7px);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 46px;
+  padding: 0 20px;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  background: var(--icon);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.button:hover {
+  background: oklch(0.82 0.115 245);
+}
+.button:active {
+  box-shadow: 1px 1px 0 var(--ink);
+  transform: translate(2px, 2px);
+}
+.button.light {
+  background: #fff;
+  box-shadow: none;
+}
+.button.light:hover {
+  background: var(--tint);
+}
+.button.light:active {
+  transform: none;
+}
+
+.field {
+  width: 100%;
+  height: 46px;
+  padding: 0 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: #fff;
+}
+.field::placeholder {
+  color: var(--soft);
+  opacity: 1;
+}
+.field.file {
+  padding: 7px 8px;
+}
+.field.file::file-selector-button {
+  height: 28px;
+  margin-right: 12px;
+  padding: 0 12px;
+  border: 1.5px solid var(--ink);
+  border-radius: 6px;
+  background: var(--tint);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.problem {
+  padding: 9px 14px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px;
+  background: var(--coral);
+}
+
+/* The first letter of a person or a room, in one of the four colours */
+.face {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1.5px solid var(--ink);
+  border-radius: 10px 10px 10px 2px;
+  background: var(--almond);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+.face.c1 {
+  background: var(--icon);
+}
+.face.c2 {
+  background: var(--mint);
+}
+.face.c3 {
+  background: var(--rule);
+}
+
+.bubble {
+  width: fit-content;
+  max-width: 100%;
+  padding: 9px 15px;
+  border-radius: 4px 16px 16px 4px;
+  background: var(--tint);
+  overflow-wrap: anywhere;
+}
+.bubble.mine {
+  margin-left: auto;
+  border-radius: 16px 4px 4px 16px;
+  background: var(--mint);
+}
+
+/* Sign in, register, send an image, and the pages that only say something */
+.enter {
+  --row: 120px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+.enter .talk {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 40px 40px 28px;
+}
+.enter .brand {
+  gap: 18px;
+  height: var(--row);
+  margin: 0 -40px auto -28px;
+  padding: 0 28px;
+  border-bottom: 1px solid var(--rule);
+}
+.enter .tile {
+  width: 56px;
+  height: 56px;
+  border-width: 3px;
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.enter .tile svg {
+  width: 34px;
+  height: 34px;
+}
+.enter .name {
+  color: var(--name);
+  font-size: 56px;
+}
+.enter .bubble {
+  padding: 12px 20px;
+  border: 2px solid var(--ink);
+  border-radius: 18px 18px 18px 3px;
+  background: #fff;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.enter .bubble.mine {
+  border-radius: 18px 18px 3px 18px;
+  background: var(--mint);
+}
+.enter form,
+.enter .note {
+  display: grid;
+  align-content: center;
+  gap: 15px;
+  width: min(380px, 100%);
+  min-height: 100%;
+  margin: 0 auto;
+  padding: 28px 20px;
+}
+.enter h1 {
+  margin-bottom: 4px;
+  overflow-wrap: anywhere;
+}
+.enter label {
+  display: grid;
+  gap: 6px;
+  font-weight: 500;
+}
+.enter label .field {
+  font-weight: 400;
+}
+.enter form p:not(.problem),
+.enter .note p {
+  color: var(--soft);
+}
+.enter form p a {
+  color: var(--ink);
+  font-weight: 500;
+}
+.enter .note div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --row: 68px;
+  }
+  .app,
+  .enter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sheet {
+    border-left: 0;
+  }
+  .start::after,
+  .enter .talk::after {
+    content: none;
+  }
+  .enter {
+    --row: 88px;
+    grid-template-rows: auto 1fr;
+  }
+  .enter .talk {
+    gap: 10px;
+    padding: 0 20px 24px;
+  }
+  .enter .brand {
+    gap: 14px;
+    margin: 0 -20px 10px;
+    padding: 0 20px;
+  }
+  .enter .tile {
+    width: 44px;
+    height: 44px;
+    border-width: 2.5px;
+    border-radius: 8px;
+  }
+  .enter .tile svg {
+    width: 27px;
+    height: 27px;
+  }
+  .enter .name {
+    font-size: 42px;
+  }
+  .enter .bubble {
+    padding: 9px 16px;
+    font-size: 17px;
+  }
+  .enter .sheet {
+    border-top: 2px solid var(--ink);
+  }
+  .enter form,
+  .enter .note {
+    align-content: start;
+    width: 100%;
+  }
 }
