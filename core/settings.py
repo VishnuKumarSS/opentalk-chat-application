@@ -34,6 +34,7 @@ ALLOWED_HOSTS = ['.herokuapp.com', '127.0.0.1', '.vercel.app', '.railway.app']
 # Application definition
 
 INSTALLED_APPS = [
+    'daphne',  # first, so runserver also handles live messages
     'chat',  # before the admin, so chat/templates/admin sets its look
     'django.contrib.admin',
     'django.contrib.auth',
