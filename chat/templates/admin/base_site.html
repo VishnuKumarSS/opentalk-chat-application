@@ -1,0 +1,19 @@
+{% extends 'admin/base.html' %}
+{% load static %}
+{# The look of Django's admin pages. The chat app comes before the admin in INSTALLED_APPS, so this file is used. #}
+
+{% block title %}{{ title }} | OpenTalk{% endblock %}
+
+{# One light look, the same as the rest of the site. #}
+{% block dark-mode-vars %}{% endblock %}
+
+{% block extrahead %}
+<link rel="icon" type="image/svg+xml" href="{% static 'favicon.svg' %}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="{% static 'admin.css' %}">
+{% endblock %}
+
+{% block branding %}{% include 'partials/brand.html' %}{% endblock %}
+{% block nav-global %}{% endblock %}

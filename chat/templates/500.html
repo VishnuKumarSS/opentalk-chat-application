@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Something went wrong{% endblock %}
+
+{% block content %}
+<div class="enter">
+  <div class="talk">
+    {% include 'partials/brand.html' %}
+    <p class="bubble">What happened?</p>
+    <p class="bubble mine">Something broke here</p>
+  </div>
+  <main class="sheet">
+    <div class="note">
+      <h1>Something went wrong</h1>
+      <p>Go back and try again, or pick a room.</p>
+      <div><a class="button" href="/">See all rooms</a></div>
+    </div>
+  </main>
+</div>
+{% endblock %}

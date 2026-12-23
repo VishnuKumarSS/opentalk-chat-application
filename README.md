@@ -19,6 +19,36 @@ Before accessing the chat application's features and engaging in real-time commu
 - Chat rooms/spaces with seperate chat style for current user and other users
 - Dashboard with list of rooms to join
 
+## Screenshots
+
+Register and sign in:
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/opentalk-chat-application"><img src="docs/images/screens/register.png" width="49%" alt="The Register form, with a username and the password twice"></a>
+  <a href="https://github.com/VishnuKumarSS/opentalk-chat-application"><img src="docs/images/screens/sign-in.png" width="49%" alt="The Sign in form, with a username and a password"></a>
+</p>
+
+A room before you sign in and the list of rooms:
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/opentalk-chat-application"><img src="docs/images/screens/join-room.png" width="49%" alt="The Python room asking a visitor to sign in or register"></a>
+  <a href="https://github.com/VishnuKumarSS/opentalk-chat-application"><img src="docs/images/screens/rooms.png" width="49%" alt="The list of rooms, each with its last message, beside a field to open a new room"></a>
+</p>
+
+A room with messages and a room with no messages yet:
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/opentalk-chat-application"><img src="docs/images/screens/room.png" width="49%" alt="The OpenTalk room, with messages from two people and the other rooms on the left"></a>
+  <a href="https://github.com/VishnuKumarSS/opentalk-chat-application"><img src="docs/images/screens/empty-room.png" width="49%" alt="The Testroom room, with no messages yet"></a>
+</p>
+
+Send an image and an image in a room:
+
+<p>
+  <a href="https://github.com/VishnuKumarSS/opentalk-chat-application"><img src="docs/images/screens/send-image.png" width="49%" alt="The Send an image form, with a title and a chosen file"></a>
+  <a href="https://github.com/VishnuKumarSS/opentalk-chat-application"><img src="docs/images/screens/image-in-room.png" width="49%" alt="The Python room, with an image sent as a message"></a>
+</p>
+
 ## 📚 What I've learned
 - Focused a lot on learning websockets and django channels
 - Learnt the MongoDB integration in python using pymongo

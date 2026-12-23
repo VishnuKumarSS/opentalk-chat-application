@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Form not sent{% endblock %}
+
+{% block content %}
+<div class="enter">
+  <div class="talk">
+    {% include 'partials/brand.html' %}
+    <p class="bubble">Did that go through?</p>
+    <p class="bubble mine">No, try it again</p>
+  </div>
+  <main class="sheet">
+    <div class="note">
+      <h1>The form wasn't sent</h1>
+      <p>The page was open too long, or cookies are off. Open it again and send the form once more.</p>
+      <div><a class="button" href="/">See all rooms</a></div>
+    </div>
+  </main>
+</div>
+{% endblock %}

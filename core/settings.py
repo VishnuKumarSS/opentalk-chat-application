@@ -34,13 +34,13 @@ ALLOWED_HOSTS = ['.herokuapp.com', '127.0.0.1', '.vercel.app', '.railway.app']
 # Application definition
 
 INSTALLED_APPS = [
+    'chat',  # before the admin, so chat/templates/admin sets its look
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'chat',
     'channels',
 ]
 
